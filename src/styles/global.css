@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    background-color: var(--bg-limestone);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background-color: var(--bg-limestone);
+    color: var(--ink-primary);
+  }
+
+  ::selection {
+    background-color: var(--bg-cerulean);
+    color: var(--ink-on-dark);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--bg-cerulean);
+    outline-offset: 3px;
+  }
+
+  /* Custom slim architectural scrollbar */
+  ::-webkit-scrollbar {
+    width: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-sand);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(11, 94, 215, 0.45);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(11, 94, 215, 0.78);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.font-mono-spec {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sheer woven linen curtain aesthetic for Hero opening */
+.linen-curtain-left {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.16) 0px,
+      rgba(255, 255, 255, 0.16) 2px,
+      transparent 2px,
+      transparent 9px
+    ),
+    linear-gradient(
+      105deg,
+      rgba(255, 252, 245, 0.96) 0%,
+      rgba(246, 241, 231, 0.92) 55%,
+      rgba(234, 227, 213, 0.78) 88%,
+      rgba(246, 241, 231, 0.35) 100%
+    );
+  box-shadow: 16px 0 42px rgba(15, 33, 56, 0.14);
+}
+
+.linen-curtain-right {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.16) 0px,
+      rgba(255, 255, 255, 0.16) 2px,
+      transparent 2px,
+      transparent 9px
+    ),
+    linear-gradient(
+      255deg,
+      rgba(255, 252, 245, 0.96) 0%,
+      rgba(246, 241, 231, 0.92) 55%,
+      rgba(234, 227, 213, 0.78) 88%,
+      rgba(246, 241, 231, 0.35) 100%
+    );
+  box-shadow: -16px 0 42px rgba(15, 33, 56, 0.14);
+}
+
+@keyframes subtleTwinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.constellation-star {
+  animation: subtleTwinkle 4.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .constellation-star {
+    animation: none;
+    opacity: 0.85;
+  }
+}
